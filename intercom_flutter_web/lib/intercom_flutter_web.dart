@@ -5,6 +5,7 @@ import 'dart:js_interop_unsafe';
 import 'package:flutter_web_plugins/flutter_web_plugins.dart';
 import 'package:intercom_flutter_platform_interface/intercom_flutter_platform_interface.dart';
 import 'package:intercom_flutter_platform_interface/intercom_status_callback.dart';
+import 'package:intercom_flutter_platform_interface/company.dart';
 import 'package:uuid/uuid.dart';
 import 'package:web/web.dart' as web;
 
@@ -131,8 +132,7 @@ class IntercomFlutterWeb extends IntercomFlutterPlatform {
     String? email,
     String? name,
     String? phone,
-    String? company,
-    String? companyId,
+    Company? company,
     String? userId,
     int? signedUpAt,
     String? language,
@@ -157,10 +157,31 @@ class IntercomFlutterWeb extends IntercomFlutterPlatform {
       userAttributes['user_id'] = userId;
     }
 
-    if (company != null && companyId != null) {
+    if (company != null) {
       Map<String, dynamic> companyObj = {};
-      companyObj['company_id'] = companyId;
-      companyObj['name'] = company;
+      companyObj['company_id'] = company.id;
+      
+      if (company.name != null) {
+        companyObj['name'] = company.name;
+      }
+      
+      if (company.createdAt != null) {
+        companyObj['created_at'] = (company.createdAt!.millisecondsSinceEpoch / 1000).floor();
+      }
+      
+      if (company.plan != null) {
+        companyObj['plan'] = company.plan;
+      }
+      
+      if (company.monthlySpend != null) {
+        companyObj['monthly_spend'] = company.monthlySpend;
+      }
+      
+      if (company.customAttributes != null) {
+        company.customAttributes!.forEach((key, value) {
+          companyObj[key] = value;
+        });
+      }
 
       userAttributes['company'] = companyObj;
     }

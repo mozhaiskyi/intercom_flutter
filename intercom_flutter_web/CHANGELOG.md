@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.9
+
+* Fixed `company` attribute mapping.
+* Updated dependency `intercom_flutter_platform_interface: ^2.0.6`
+
 ## 1.1.8
 
 * Deprecated `handlePushMessage`.

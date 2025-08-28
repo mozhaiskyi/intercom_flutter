@@ -4,12 +4,14 @@ import 'dart:async';
 
 import 'package:intercom_flutter_platform_interface/intercom_flutter_platform_interface.dart';
 import 'package:intercom_flutter_platform_interface/intercom_status_callback.dart';
+import 'package:intercom_flutter_platform_interface/company.dart';
 
 /// export the [IntercomVisibility] enum
 export 'package:intercom_flutter_platform_interface/intercom_flutter_platform_interface.dart'
     show IntercomVisibility;
 export 'package:intercom_flutter_platform_interface/intercom_status_callback.dart'
     show IntercomStatusCallback, IntercomError;
+export 'package:intercom_flutter_platform_interface/company.dart' show Company;
 
 class Intercom {
   /// private constructor to not allow the object creation from outside.
@@ -98,7 +100,7 @@ class Intercom {
   /// The [signedUpAt] param should be seconds since epoch.
   ///
   /// The [language] param should be an an ISO 639-1 two-letter code such as `en` for English or `fr` for French.
-  /// You’ll need to use a four-letter code for Chinese like `zh-CN`.
+  /// You'll need to use a four-letter code for Chinese like `zh-CN`.
   /// check this link https://www.intercom.com/help/en/articles/180-localize-intercom-to-work-with-multiple-languages.
   ///
   /// See also:
@@ -107,8 +109,7 @@ class Intercom {
     String? email,
     String? name,
     String? phone,
-    String? company,
-    String? companyId,
+    Company? company,
     String? userId,
     int? signedUpAt,
     String? language,
@@ -120,7 +121,6 @@ class Intercom {
       name: name,
       phone: phone,
       company: company,
-      companyId: companyId,
       userId: userId,
       signedUpAt: signedUpAt,
       language: language,

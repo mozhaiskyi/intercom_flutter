@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.6
+
+* Added `Company` model.
+* Extended `updateUser` method parameters with new `Company` model.
+
 ## 2.0.5
 
 * Deprecated `handlePushMessage`

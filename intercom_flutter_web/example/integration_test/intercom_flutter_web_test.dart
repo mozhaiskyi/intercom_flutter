@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:intercom_flutter_web/intercom_flutter_web.dart';
+import 'package:intercom_flutter_platform_interface/company.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -86,14 +87,24 @@ void main() {
     });
 
     testWidgets('updateUser', (WidgetTester _) async {
+      final company = Company(
+        id: 'Test id',
+        name: 'Some Company LLC',
+        createdAt: DateTime.fromMillisecondsSinceEpoch(123),
+        plan: "premium",
+        monthlySpend: 1000,
+        customAttributes: {
+          "custom_attribute_1": "test a",
+          "custom_attribute_2": "test b",
+        }
+      );
       expect(
           plugin.updateUser(
             email: 'test@example.com',
             name: 'John Doe',
             userId: '1',
             phone: '+37256123456',
-            company: 'Some Company LLC',
-            companyId: '2',
+            company: company,
             signedUpAt: 1590949800,
             language: 'en',
           ),

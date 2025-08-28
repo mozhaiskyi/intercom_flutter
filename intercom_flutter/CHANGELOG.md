@@ -1,5 +1,12 @@
 # Changelog
 
+## 9.4.7
+
+* Added `Company` model.
+* Extended `updateUser` method parameters with new `Company` model.
+* Updated dependency `intercom_flutter_platform_interface: ^2.0.6`
+* Updated dependency `intercom_flutter_web: ^1.1.9`
+
 ## 9.4.6
 
 * Bump Intercom iOS SDK version to [19.1.2](https://github.com/intercom/intercom-ios/releases/tag/19.1.2)

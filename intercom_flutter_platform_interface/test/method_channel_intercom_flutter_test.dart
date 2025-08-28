@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intercom_flutter_platform_interface/company.dart';
 import 'package:intercom_flutter_platform_interface/intercom_flutter_platform_interface.dart';
 import 'package:intercom_flutter_platform_interface/method_channel_intercom_flutter.dart';
 import 'package:mockito/mockito.dart';
@@ -285,13 +286,16 @@ void main() {
     });
 
     test('updateUser', () async {
+      final company = Company(
+        id: 'some_company_llc',
+        name: 'Some Company LLC',
+      );
       await intercom.updateUser(
         email: 'test@example.com',
         name: 'John Doe',
         userId: '1',
         phone: '+37256123456',
-        company: 'Some Company LLC',
-        companyId: '2',
+        company: company,
         signedUpAt: 1590949800,
         language: 'en',
       );
@@ -303,8 +307,14 @@ void main() {
             'name': 'John Doe',
             'userId': '1',
             'phone': '+37256123456',
-            'company': 'Some Company LLC',
-            'companyId': '2',
+            'company': {
+              'id': 'some_company_llc',
+              'name': 'Some Company LLC',
+              'customAttributes': null,
+              'createdAt': null,
+              'monthlySpend': null,
+              'plan': null,
+            },
             'signedUpAt': 1590949800,
             'language': 'en',
             'customAttributes': null,

@@ -1,3 +1,4 @@
+import 'package:intercom_flutter_platform_interface/company.dart';
 import 'package:intercom_flutter_platform_interface/intercom_status_callback.dart';
 import 'package:intercom_flutter_platform_interface/method_channel_intercom_flutter.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -88,7 +89,7 @@ abstract class IntercomFlutterPlatform extends PlatformInterface {
   /// The [signedUpAt] param should be seconds since epoch.
   ///
   /// The [language] param should be an an ISO 639-1 two-letter code such as `en` for English or `fr` for French.
-  /// You’ll need to use a four-letter code for Chinese like `zh-CN`.
+  /// You'll need to use a four-letter code for Chinese like `zh-CN`.
   /// check this link https://www.intercom.com/help/en/articles/180-localize-intercom-to-work-with-multiple-languages.
   ///
   /// See also:
@@ -97,8 +98,7 @@ abstract class IntercomFlutterPlatform extends PlatformInterface {
     String? email,
     String? name,
     String? phone,
-    String? company,
-    String? companyId,
+    Company? company,
     String? userId,
     int? signedUpAt,
     String? language,

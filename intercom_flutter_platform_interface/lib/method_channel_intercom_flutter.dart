@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:intercom_flutter_platform_interface/company.dart';
 import 'package:intercom_flutter_platform_interface/intercom_flutter_platform_interface.dart';
 import 'package:intercom_flutter_platform_interface/intercom_status_callback.dart';
 
@@ -80,8 +81,7 @@ class MethodChannelIntercomFlutter extends IntercomFlutterPlatform {
     String? email,
     String? name,
     String? phone,
-    String? company,
-    String? companyId,
+    Company? company,
     String? userId,
     int? signedUpAt,
     String? language,
@@ -93,8 +93,7 @@ class MethodChannelIntercomFlutter extends IntercomFlutterPlatform {
         'email': email,
         'name': name,
         'phone': phone,
-        'company': company,
-        'companyId': companyId,
+        'company': company != null ? mapToNativeParameters(company) : null,
         'userId': userId,
         'signedUpAt': signedUpAt,
         'language': language,
